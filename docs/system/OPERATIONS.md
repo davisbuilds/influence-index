@@ -158,3 +158,12 @@ update Chrome on the machine running the suite.
 Revisit this temporary choice when a stable Playwright browser manifest includes
 the fix; qualify it through consumer checks before changing back. This floor
 addresses the named CVE, not all future browser advisories.
+
+## Package-manager maintenance
+
+The `packageManager` field selects pnpm 11.29.1 by exact version and authenticated
+registry SHA-512. Its extraction, terminal-output and bundled-dependency security
+fixes were qualified before the seven-day observation window ends on December
+17, 2026 at 19:51 UTC. The 10,080-minute dependency quarantine and lifecycle build
+permissions remain unchanged. CI derives the manager version from this field.
+[Upstream release](https://github.com/pnpm/pnpm/releases/tag/v11.29.1).
