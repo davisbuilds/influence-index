@@ -3,11 +3,13 @@ import { defineConfig, devices } from "@playwright/test";
 import { browserUse } from "./browser-runtime.cjs";
 
 const externalTarget = process.env.PLAYWRIGHT_APP_BASE_URL;
-const baseURL = externalTarget ?? "http://127.0.0.1:3018";
+const port = process.env.PLAYWRIGHT_APP_PORT ?? "3018";
+if (!/^\d{2,5}$/.test(port)) throw new Error(`PLAYWRIGHT_APP_PORT must be a TCP port number, got "${port}"`);
+const baseURL = externalTarget ?? `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: path.resolve("tests"),
-  testMatch: "influence.spec.ts",
+  testMatch: "*.spec.ts",
   globalSetup: path.resolve("scripts/browser-runtime.cjs"),
   fullyParallel: true,
   workers: 2,
@@ -24,7 +26,7 @@ export default defineConfig({
     use: { ...devices["Desktop Chrome"], ...browserUse },
   }],
   webServer: externalTarget ? undefined : {
-    command: "pnpm start --hostname 127.0.0.1 --port 3018",
+    command: `pnpm start --hostname 127.0.0.1 --port ${port}`,
     url: baseURL,
     reuseExistingServer: false,
     timeout: 30_000,
