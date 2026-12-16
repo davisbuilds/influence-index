@@ -36,7 +36,10 @@ requires a rebuild to change; no database or CMS is involved.
 Server pages pass a searchable directory projection, timeline events, or comparison
 options to Client Components in `src/components/influence/`. Keep full archive
 imports out of client code. Comparison content is rendered on the server from
-`left` and `right` query parameters; missing/invalid values use valid defaults.
+`left` and `right` query parameters. Case/space variants of a known slug redirect
+to the canonical URL; missing/invalid values use valid defaults, and invalid ones
+render a notice. `normalizeSearch` folds both the directory's search text and the
+reader's query, so punctuation and apostrophe style never decide a match.
 
 The app needs a Next.js runtime for query-based comparisons. Checked-in static
 content does not imply an `output: "export"` deployment.

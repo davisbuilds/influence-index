@@ -25,4 +25,22 @@ Fix simple, quick, or blocking issues inline when within the active task's scope
 
 ## Open
 
-_No open items currently recorded._
+- **Comparison selector choice (decision).** What: each comparison selector is a
+  native list of all 67 profiles in surname order, labelled first-name-first and
+  ungrouped. Why: a long flat list slows choice, and type-ahead jumps by the first
+  letter of the label, which does not follow the surname order (observed
+  2026-12-16). Next: choose between field `<optgroup>`s, surname-first labels, or
+  a searchable combobox. The last would need a component decision, not a new
+  dependency by default.
+- **Feedback for profile navigation.** What: directory, related, and timeline
+  links use `prefetch={false}` and show no pending state after a click. Why:
+  hypothesis, unmeasured, that cold profile loads can pass 400ms on the hosted
+  deployment, so a click appears to do nothing. Next: measure click-to-render
+  latency on the production alias; if the 75th percentile exceeds 400ms, choose
+  between a `useLinkStatus` pending cue and viewport prefetch (a request-volume
+  trade-off).
+- **Browser checks against PR previews.** What: Vercel preview deployments
+  redirect unauthenticated requests to SSO, so `PLAYWRIGHT_APP_BASE_URL` cannot
+  target a PR preview (observed 2026-12-16). Why: interaction checks run only
+  against local production builds. Next: decide whether to issue a
+  protection-bypass token for automation, and where to store it.
