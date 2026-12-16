@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { accentStyle, PersonCard, Portrait, SourceList, Titlebar } from "@/components/influence/ArchiveUI";
+import { accentStyle, PersonCard, Portrait, PortraitMorph, SourceList, Titlebar } from "@/components/influence/ArchiveUI";
 import { FunFact, Ideas, Milestones, ProfileQuote } from "@/components/influence/ProfileContent";
 import { archive } from "@/lib/influence/archive";
 import { fieldFor, peopleBySlug } from "@/lib/influence/data";
@@ -41,7 +41,7 @@ export default async function InfluenceProfile({ params }: ProfilePageProps) {
         <header className="window profile-window">
           <Titlebar>{field.name}</Titlebar>
           <div className="profile-head">
-            <div className="portrait"><Portrait slug={slug} eager /></div>
+            <PortraitMorph slug={slug}><div className="portrait"><Portrait slug={slug} eager /></div></PortraitMorph>
             <div className="profile-heading">
               <h1>{person.name}</h1>
               <p>{person.role}</p>

@@ -64,6 +64,12 @@ after `pnpm build`.
 
 | Behavior | Entry point | Check | Expected outcome |
 | --- | --- | --- | --- |
+| Directory portrait morphs into the profile portrait | Click a directory card on `/` | `tests/motion.spec.ts` | `::view-transition-group(portrait-<slug>)` runs 300–450ms on the ease-out token; other portraits do not linger |
+| Reduced motion removes movement | Same flow and profile entrance with `prefers-reduced-motion: reduce` | `tests/motion.spec.ts` | No view-transition animation has a duration; profile entrance animation is `none` |
+| Profile sources reveal from the summary | Open **Sources** on `/people/<slug>` | `tests/motion.spec.ts` | `clip-path` wipes from `inset(0 0 100% 0)` with no opacity fade, leaves no clip afterwards, and is static under reduced motion |
+| Touch targets reach 44px | Every archive route at 375px with touch emulation (`pointer: coarse`), profile Sources open | `tests/targets.spec.ts` | Every standalone link, button, select, summary, and the search field's label is at least 44×44px; inline links in prose are exempt |
+| Larger targets still fit narrow screens | Same routes and emulation | `tests/targets.spec.ts` | No horizontal overflow |
+| Desktop density is unchanged | `/` with a mouse (`pointer: fine`) | `tests/targets.spec.ts` | Field filters stay under 44px tall |
 | A slow comparison is marked stale | Change a selector on `/compare` while the server response is held back by a Playwright route | `tests/feedback.spec.ts` | After a 120ms delay the old cards dim below 0.6 opacity, `aria-busy` is set, and a status reads "Loading comparison…"; all clear when the new profile renders |
 | Reduced motion keeps the stale cue without fading | Same flow with `prefers-reduced-motion: reduce` | `tests/feedback.spec.ts` | Dims after the same delay with a zero-length transition |
 

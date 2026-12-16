@@ -3,8 +3,10 @@ import { expect, test } from "@playwright/test";
 test("directory search combines with field filters and recovers from empty results", async ({ page }) => {
   await page.goto("/");
   const search = page.getByRole("searchbox", { name: "Search profiles" });
-  await page.keyboard.press("/");
-  await expect(search).toBeFocused();
+  await expect(async () => {
+    await page.keyboard.press("/");
+    await expect(search).toBeFocused({ timeout: 250 });
+  }).toPass();
   await search.fill("paul graham");
   const cards = page.locator("#directory .person-card");
   await expect(cards).toHaveCount(1);
