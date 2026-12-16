@@ -47,17 +47,18 @@ export default async function ComparePage({ searchParams }: {
   return (
     <>
       <ViewTitle title="Compare two people" intro="Explore their ideas, motivations, and career decisions side by side." />
-      <CompareControls key={`${left.slug}/${right.slug}`} options={options} left={left.slug} right={right.slug} />
-      <div className="compare-grid">
-        <ComparisonCard person={left} />
-        <ComparisonCard person={right} />
-      </div>
-      {notes.length > 0 && (
-        <div className="compare-themes">
-          <span className="micro">Related notes</span>
-          {notes.map((note) => <Link className="tag" href={`/themes/${note.slug}`} key={note.slug}>{note.title} ↗</Link>)}
+      <CompareControls key={`${left.slug}/${right.slug}`} options={options} left={left.slug} right={right.slug}>
+        <div className="compare-grid">
+          <ComparisonCard person={left} />
+          <ComparisonCard person={right} />
         </div>
-      )}
+        {notes.length > 0 && (
+          <div className="compare-themes">
+            <span className="micro">Related notes</span>
+            {notes.map((note) => <Link className="tag" href={`/themes/${note.slug}`} key={note.slug}>{note.title} ↗</Link>)}
+          </div>
+        )}
+      </CompareControls>
     </>
   );
 }

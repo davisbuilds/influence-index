@@ -37,6 +37,8 @@ Server pages pass a searchable directory projection, timeline events, or compari
 options to Client Components in `src/components/influence/`. Keep full archive
 imports out of client code. Comparison content is rendered on the server from
 `left` and `right` query parameters; missing/invalid values use valid defaults.
+`CompareControls` receives the server-rendered comparison as children so it can
+mark it busy and dim it while a new selection is in flight.
 
 The app needs a Next.js runtime for query-based comparisons. Checked-in static
 content does not imply an `output: "export"` deployment.

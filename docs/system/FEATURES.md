@@ -20,7 +20,8 @@ pre-common-era dates use BCE.
 
 Comparison displays two profiles side by side. The `left` and `right` slug query
 parameters preserve the selection for reloads and sharing. Missing or unknown
-slugs fall back to valid defaults. The view compares editorial content; it does
+slugs fall back to valid defaults. While a new selection loads, the current comparison
+dims and a status announces that the comparison is loading. The view compares editorial content; it does
 not rank people or calculate an influence score.
 
 Portraits are generated editorial illustrations; ancient portraits are artistic
