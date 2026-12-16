@@ -44,3 +44,10 @@ content does not imply an `output: "export"` deployment.
 The Index uses a fixed dark theme with its tokens and styles scoped under
 `.influence-index` in `(index)/influence.css`. Shared Tailwind setup and document
 fallback colors live in `src/app/globals.css`. No light/dark toggle is provided.
+
+Motion uses the scoped `--ease-out` token. Directory and profile portraits share
+a React `<ViewTransition>` name (`PortraitMorph` in `ArchiveUI.tsx`), so a card
+morphs into the profile header on client navigation. View-transition
+pseudo-elements live on the document root, so their rules in `influence.css`
+sit outside `.influence-index` and target only the `portrait-morph` class, plus
+the reduced-motion override that zeroes every view-transition animation.

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import type { InfluenceSource, Milestone, ProfileCard } from "@/lib/influence/types";
 
 export function accentStyle(color: string): CSSProperties {
@@ -14,16 +14,22 @@ export function Portrait({ slug, eager = false }: { slug: string; eager?: boolea
   );
 }
 
+export function PortraitMorph({ slug, children }: { slug: string; children: ReactNode }) {
+  return <ViewTransition name={`portrait-${slug}`} share="portrait-morph" default="none">{children}</ViewTransition>;
+}
+
 export function PersonCard({ person, field }: {
   person: ProfileCard;
   field: { short: string; color: string };
 }) {
   return (
     <Link className="person-card" href={`/people/${person.slug}`} style={accentStyle(field.color)} prefetch={false}>
-      <span className="portrait">
-        <Portrait slug={person.slug} />
-        <span className="portrait-open" aria-hidden="true">↗</span>
-      </span>
+      <PortraitMorph slug={person.slug}>
+        <span className="portrait">
+          <Portrait slug={person.slug} />
+          <span className="portrait-open" aria-hidden="true">↗</span>
+        </span>
+      </PortraitMorph>
       <div className="card-copy">
         <div className="card-meta">{field.short}</div>
         <h3>{person.name}</h3>
