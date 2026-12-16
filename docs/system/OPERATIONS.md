@@ -70,6 +70,8 @@ after `pnpm build`.
 | Touch targets reach 44px | Every archive route at 375px with touch emulation (`pointer: coarse`), profile Sources open | `tests/targets.spec.ts` | Every standalone link, button, select, summary, and the search field's label is at least 44×44px; inline links in prose are exempt |
 | Larger targets still fit narrow screens | Same routes and emulation | `tests/targets.spec.ts` | No horizontal overflow |
 | Desktop density is unchanged | `/` with a mouse (`pointer: fine`) | `tests/targets.spec.ts` | Field filters stay under 44px tall |
+| A slow comparison is marked stale | Change a selector on `/compare` while the server response is held back by a Playwright route | `tests/feedback.spec.ts` | After a 120ms delay the old cards dim below 0.6 opacity, `aria-busy` is set, and a status reads "Loading comparison…"; all clear when the new profile renders |
+| Reduced motion keeps the stale cue without fading | Same flow with `prefers-reduced-motion: reduce` | `tests/feedback.spec.ts` | Dims after the same delay with a zero-length transition |
 
 Playwright retains failure traces/screenshots in `test-results/` and an HTML
 report in `playwright-report/`. Use `pnpm exec playwright show-report` to inspect
