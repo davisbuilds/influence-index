@@ -33,7 +33,9 @@ export function Directory({ entries, fields }: { entries: Entry[]; fields: Field
     return () => document.removeEventListener("keydown", focusSearch);
   }, []);
 
-  const terms = normalizeSearch(query.trim()).split(/\s+/).filter(Boolean);
+  const terms = normalizeSearch(query).split(" ").filter(Boolean);
+  const fieldLabel = fields.find(({ id }) => id === field)?.label;
+  const searched = query.trim();
   const results = entries
     .filter((entry) => (field === "all" || entry.field.id === field) &&
       terms.every((term) => entry.search.includes(term)))
@@ -65,7 +67,10 @@ export function Directory({ entries, fields }: { entries: Entry[]; fields: Field
       <div className="people-grid">
         {results.length ? results.map((entry) => (
           <PersonCard key={entry.slug} person={entry} field={entry.field} />
-        )) : <div className="empty"><h3>No profiles found</h3><p>Try a broader search or choose another field.</p></div>}
+        )) : <div className="empty"><h3>No profiles found</h3><p>
+          {searched && <>Nothing matches “{searched}”{fieldLabel && ` in ${fieldLabel}`}. </>}
+          Try a broader search or choose another field.
+        </p></div>}
       </div>
     </section>
   );

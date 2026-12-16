@@ -1,5 +1,6 @@
 export function normalizeSearch(value: string) {
-  return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+    .replace(/['‘’ʼ`]/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
 export function surnameKey({ name, slug }: { name: string; slug: string }) {
