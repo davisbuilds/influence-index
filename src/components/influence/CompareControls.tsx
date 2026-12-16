@@ -27,9 +27,9 @@ export function CompareControls({ options, left, right, children }: {
         ))}
         <noscript><button type="submit" className="btn">Compare profiles</button></noscript>
       </form>
-      <div className="compare-results" aria-busy={isPending}>
+      <div className="compare-results" data-pending={isPending || undefined}>
         <span className="compare-status micro" role="status">{isPending ? "Loading comparison…" : ""}</span>
-        {children}
+        <div className="compare-content" aria-busy={isPending}>{children}</div>
       </div>
     </>
   );
