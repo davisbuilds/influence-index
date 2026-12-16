@@ -72,6 +72,10 @@ after `pnpm build`.
 | Desktop density is unchanged | `/` with a mouse (`pointer: fine`) | `tests/targets.spec.ts` | Field filters stay under 44px tall |
 | A slow comparison is marked stale | Change a selector on `/compare` while the server response is held back by a Playwright route | `tests/feedback.spec.ts` | After a 120ms delay the old cards dim below 0.6 opacity, `aria-busy` is set, and a status reads "Loading comparison…"; all clear when the new profile renders |
 | Reduced motion keeps the stale cue without fading | Same flow with `prefers-reduced-motion: reduce` | `tests/feedback.spec.ts` | Dims after the same delay with a zero-length transition |
+| Search tolerates punctuation, apostrophes, and spacing | Type into the directory search on `/` | `tests/input.spec.ts`, `__tests__/influence-format.test.ts` | `Paul Graham,`, `graham-paul`, and padded upper-case input find one profile; straight and curly apostrophes match the same profiles |
+| Empty results say what produced them | Search with no matches plus a field filter | `tests/input.spec.ts` | The empty state names the query and field |
+| Comparison links accept case and spacing variants | Open `/compare?left=Paul-Graham&right=%20STEVE-JOBS%20` | `tests/input.spec.ts` | Redirects to the lowercase canonical URL with both profiles selected and no notice |
+| Unknown comparison profiles are named | Open `/compare` with an unknown or repeated slug | `tests/input.spec.ts` | Defaults are shown with a notice naming the side, the value, and the profile shown instead |
 
 Playwright retains failure traces/screenshots in `test-results/` and an HTML
 report in `playwright-report/`. Use `pnpm exec playwright show-report` to inspect

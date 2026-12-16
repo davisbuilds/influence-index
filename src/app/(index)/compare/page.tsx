@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { accentStyle, Portrait, ViewTitle } from "@/components/influence/ArchiveUI";
 import { CompareControls } from "@/components/influence/CompareControls";
 import { FunFact, Ideas, Milestones, ProfileQuote } from "@/components/influence/ProfileContent";
 import { archive } from "@/lib/influence/archive";
 import { fieldFor, peopleBySlug } from "@/lib/influence/data";
-import { surnameKey } from "@/lib/influence/format";
+import { compareHref, surnameKey } from "@/lib/influence/format";
 import type { InfluencePerson } from "@/lib/influence/types";
 
 export const metadata = { title: "Compare profiles" };
@@ -35,18 +36,37 @@ function ComparisonCard({ person }: { person: InfluencePerson }) {
   );
 }
 
+type Requested = { person?: InfluencePerson; canonical: boolean; problem?: string };
+
+function requestedProfile(value: string | string[] | undefined, label: string): Requested {
+  if (Array.isArray(value)) return { canonical: false, problem: `${label} was given more than once` };
+  if (!value?.trim()) return { canonical: true };
+  const person = peopleBySlug.get(value.trim().toLowerCase());
+  if (person) return { person, canonical: person.slug === value };
+  const shown = value.length > 60 ? `${value.slice(0, 60)}…` : value;
+  return { canonical: false, problem: `${label} “${shown}” is not in the archive` };
+}
+
 export default async function ComparePage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
-  const left = peopleBySlug.get(typeof query.left === "string" ? query.left : "") ?? peopleBySlug.get("sol-price");
-  const right = peopleBySlug.get(typeof query.right === "string" ? query.right : "") ??
-    peopleBySlug.get(left?.slug === "sam-walton" ? "sol-price" : "sam-walton");
+  const requestedLeft = requestedProfile(query.left, "Profile A");
+  const requestedRight = requestedProfile(query.right, "Profile B");
+  const left = requestedLeft.person ?? peopleBySlug.get("sol-price");
+  const right = requestedRight.person ?? peopleBySlug.get(left?.slug === "sam-walton" ? "sol-price" : "sam-walton");
   if (!left || !right) throw new Error("Missing default comparison profiles");
+  if (!requestedLeft.problem && !requestedRight.problem && !(requestedLeft.canonical && requestedRight.canonical)) {
+    redirect(compareHref(left.slug, requestedRight.person && right.slug));
+  }
+  const problems = [[requestedLeft, left], [requestedRight, right]] as const;
   const notes = archive.themes.filter((theme) => theme.people.includes(left.slug) || theme.people.includes(right.slug));
   return (
     <>
       <ViewTitle title="Compare two people" intro="Explore their ideas, motivations, and career decisions side by side." />
+      {problems.map(([requested, person]) => requested.problem && (
+        <p className="compare-notice" key={requested.problem}>{requested.problem}, so {person.name} is shown instead.</p>
+      ))}
       <CompareControls key={`${left.slug}/${right.slug}`} options={options} left={left.slug} right={right.slug}>
         <div className="compare-grid">
           <ComparisonCard person={left} />
