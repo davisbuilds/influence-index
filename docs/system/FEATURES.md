@@ -34,7 +34,8 @@ link to About. A skip link moves keyboard focus to the reading area. The app use
 a dark editorial theme, adapts to narrow screens, and has no theme toggle. Opening a profile from a portrait card morphs the
 card portrait into the profile header, and the profile source list reveals from
 its summary. Both, and page entrances, are static when the reader prefers
-reduced motion.
+reduced motion. On touch screens, standalone controls grow to at
+least 44px; mouse layouts keep the compact controls.
 
 Content is repository-authored and available without an account. No CMS,
 database, or external content API is required. Adding content requires a rebuild.

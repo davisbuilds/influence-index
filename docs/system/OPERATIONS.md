@@ -67,6 +67,9 @@ after `pnpm build`.
 | Directory portrait morphs into the profile portrait | Click a directory card on `/` | `tests/motion.spec.ts` | `::view-transition-group(portrait-<slug>)` runs 300–450ms on the ease-out token; other portraits do not linger |
 | Reduced motion removes movement | Same flow and profile entrance with `prefers-reduced-motion: reduce` | `tests/motion.spec.ts` | No view-transition animation has a duration; profile entrance animation is `none` |
 | Profile sources reveal from the summary | Open **Sources** on `/people/<slug>` | `tests/motion.spec.ts` | `clip-path` wipes from `inset(0 0 100% 0)` with no opacity fade, leaves no clip afterwards, and is static under reduced motion |
+| Touch targets reach 44px | Every archive route at 375px with touch emulation (`pointer: coarse`), profile Sources open | `tests/targets.spec.ts` | Every standalone link, button, select, summary, and the search field's label is at least 44×44px; inline links in prose are exempt |
+| Larger targets still fit narrow screens | Same routes and emulation | `tests/targets.spec.ts` | No horizontal overflow |
+| Desktop density is unchanged | `/` with a mouse (`pointer: fine`) | `tests/targets.spec.ts` | Field filters stay under 44px tall |
 
 Playwright retains failure traces/screenshots in `test-results/` and an HTML
 report in `playwright-report/`. Use `pnpm exec playwright show-report` to inspect
