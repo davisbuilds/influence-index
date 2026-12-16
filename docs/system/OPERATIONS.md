@@ -34,10 +34,12 @@ They do not fact-check the writing or exercise browser interactions.
 
 ### Application Browser Verification
 
-`pnpm test:browser` builds the app, then runs
-`scripts/app-browser.config.ts` against a server it owns on port 3018. The suite
-uses the installed-Chrome guard below, waits for readiness, and shuts down its
-server. An existing process on that port causes failure rather than reuse.
+`pnpm test:browser` builds the app, then runs every `tests/*.spec.ts` through
+`scripts/app-browser.config.ts` against a server it owns on port 3018. Set
+`PLAYWRIGHT_APP_PORT` to use another port, for example when other local servers
+occupy 3018: `PLAYWRIGHT_APP_PORT=4641 pnpm test:browser`. The suite uses the
+installed-Chrome guard below, waits for readiness, and shuts down its server. An
+existing process on the chosen port causes failure rather than reuse.
 To inspect a separately started or deployed build, set `PLAYWRIGHT_APP_BASE_URL`
 and invoke `pnpm exec playwright test --config scripts/app-browser.config.ts`;
 that mode does not build, start, or stop the target. Establish which revision is
@@ -52,6 +54,19 @@ served before interpreting results.
 - Narrow mobile layouts without horizontal overflow.
 - Retired Library routes/assets returning 404, with live Index page/portrait
   positive controls.
+
+#### Interaction behavior map
+
+These checks assert observable motion, sizing, and feedback behavior rather than
+screenshots. Each was confirmed to fail on the build before its change. Run one
+file with `pnpm exec playwright test --config scripts/app-browser.config.ts <file>`
+after `pnpm build`.
+
+| Behavior | Entry point | Check | Expected outcome |
+| --- | --- | --- | --- |
+| Directory portrait morphs into the profile portrait | Click a directory card on `/` | `tests/motion.spec.ts` | `::view-transition-group(portrait-<slug>)` runs 300–450ms on the ease-out token; other portraits do not linger |
+| Reduced motion removes movement | Same flow and profile entrance with `prefers-reduced-motion: reduce` | `tests/motion.spec.ts` | No view-transition animation has a duration; profile entrance animation is `none` |
+| Profile sources reveal from the summary | Open **Sources** on `/people/<slug>` | `tests/motion.spec.ts` | `clip-path` wipes from `inset(0 0 100% 0)` with no opacity fade, leaves no clip afterwards, and is static under reduced motion |
 
 Playwright retains failure traces/screenshots in `test-results/` and an HTML
 report in `playwright-report/`. Use `pnpm exec playwright show-report` to inspect
@@ -136,7 +151,7 @@ public URL or server-rendered comparison route works.
 | Profile or field note 404s | Archive slug, static params, and deployed build freshness. |
 | Portrait missing | Exact archive slug, filename case, and `public/content/influence/`. |
 | Compare selection differs on reload | `left`/`right` query values, valid slugs, and server-rendered defaults. |
-| Browser server startup fails | Port 3018 must be free; stop only a process you own or use an explicit target. |
+| Browser server startup fails | The chosen port (3018 or `PLAYWRIGHT_APP_PORT`) must be free; stop only a process you own, pick another port, or use an explicit target. |
 | Browser cannot launch | Installed Chrome, version guard, and optional executable override below. |
 | Comment ratchet fails | Delete the new comment, or start it with `WHY:` when it records a non-obvious decision. After deleting comments, run `python3 scripts/check_comments.py --update`. |
 | Dead-code check fails | Remove unused code, add a real consumer, or document a necessary exception in `scripts/dead-code-check.mjs`. |
