@@ -24,7 +24,8 @@ Comparison displays two profiles side by side. The `left` and `right` slug query
 parameters preserve the selection for reloads and sharing. Slugs that differ only
 in case or surrounding spaces redirect to the canonical lowercase URL. Missing
 slugs fall back to valid defaults; unknown or repeated ones also fall back, with a
-notice naming the value and the profile shown instead. The view compares editorial content; it does
+notice naming the value and the profile shown instead. While a new selection loads, the current
+comparison dims and a status announces that the comparison is loading. The view compares editorial content; it does
 not rank people or calculate an influence score.
 
 Portraits are generated editorial illustrations; ancient portraits are artistic
@@ -35,7 +36,11 @@ validate structure and references, not the truth or completeness of the writing.
 
 The masthead links to People, Themes, Timeline, and Compare. The footer and byline
 link to About. A skip link moves keyboard focus to the reading area. The app uses
-a dark editorial theme, adapts to narrow screens, and has no theme toggle.
+a dark editorial theme, adapts to narrow screens, and has no theme toggle. Opening a profile from a portrait card morphs the
+card portrait into the profile header, and the profile source list reveals from
+its summary. Both, and page entrances, are static when the reader prefers
+reduced motion. On touch screens, standalone controls grow to at
+least 44px; mouse layouts keep the compact controls.
 
 Content is repository-authored and available without an account. No CMS,
 database, or external content API is required. Adding content requires a rebuild.
