@@ -368,6 +368,14 @@
     .related .person-card .portrait { aspect-ratio: 1; border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; }
     .portrait-open { opacity: 1; transform: none; }
   }
+  @media(pointer: coarse) {
+    .brand, .topbar nav a, .btn, .filter, .search, .crumb, .pair-actions a, .footer a, a.tag, .sources a,
+    .comparison-head h2 a, .results-bar select, .compare-pick select, .profile-sources summary { min-height: 44px; }
+    .topbar nav a { min-width: 44px; }
+    .crumb, .pair-actions a, .footer a, a.tag, .comparison-head h2 a { display: inline-flex; align-items: center; }
+    .crumb { margin-block: 14px 6px; }
+    .profile-sources summary { padding-block: 13px; }
+  }
   @media(prefers-reduced-motion: reduce) {
     .person-card, .portrait-open, .person-card .portrait::after { transition: none; }
     .person-card:hover, .person-card:focus-visible { transform: none; }
