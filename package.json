@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "test": "pnpm lint && pnpm test:comments && pnpm test:unit && pnpm test:dead-code",
-    "lint": "eslint",
+    "lint": "oxlint",
     "test:comments": "python3 scripts/check_comments.py",
     "test:dead-code": "node scripts/dead-code-check.mjs",
     "test:unit": "node --import tsx --test \"__tests__/*.test.ts\" \"__tests__/*.test.tsx\"",
@@ -27,11 +27,10 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.1",
+    "oxlint": "^1.98.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@11.29.1+sha512.c13adfdbf6ba9addb9714ca4dc9538819d49c16ed3f142ff1d509c259df825378f6884aa6c673b0c67ded5d08e7ca5e052393a4d638f72ef3981472989836c73"
 }
