@@ -39,7 +39,9 @@ imports out of client code. Comparison content is rendered on the server from
 `left` and `right` query parameters. Case/space variants of a known slug redirect
 to the canonical URL; missing/invalid values use valid defaults, and invalid ones
 render a notice. `normalizeSearch` folds both the directory's search text and the
-reader's query, so punctuation and apostrophe style never decide a match.
+reader's query, so punctuation and apostrophe style never decide a match. It also
+joins initials (`U.S.`) and `&` pairs (`AT&T`) into one word, because the directory
+matches each query term against the start of a word.
 `CompareControls` receives the server-rendered comparison as children so it can
 mark it busy and dim it while a new selection is in flight.
 

@@ -38,7 +38,7 @@ export function Directory({ entries, fields }: { entries: Entry[]; fields: Field
   const searched = query.trim();
   const results = entries
     .filter((entry) => (field === "all" || entry.field.id === field) &&
-      terms.every((term) => entry.search.includes(term)))
+      terms.every((term) => ` ${entry.search}`.includes(` ${term}`)))
     .sort(sortProfiles[sort]);
 
   return (

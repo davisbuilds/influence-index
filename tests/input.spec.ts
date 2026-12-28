@@ -18,6 +18,21 @@ test("directory search ignores punctuation, apostrophe style, and spacing", asyn
   await expect(cards).toHaveCount(curly);
 });
 
+test("directory search matches the start of words, not letters inside them", async ({ page }) => {
+  await page.goto("/");
+  const search = page.getByRole("searchbox", { name: "Search profiles" });
+  const cards = page.locator("#directory .person-card");
+  await search.fill("AI");
+  await expect(cards.filter({ hasText: "Sam Altman" })).toHaveCount(1);
+  await expect(cards.filter({ hasText: "Socrates" })).toHaveCount(0);
+  await search.fill("herac");
+  await expect(cards).toHaveCount(1);
+  for (const query of ["JP Morgan", "J.P. Morgan", "J P Morgan"]) {
+    await search.fill(query);
+    await expect(cards, query).toHaveCount(1);
+  }
+});
+
 test("an empty directory result names the search and field that produced it", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("searchbox", { name: "Search profiles" }).fill("zzqx");

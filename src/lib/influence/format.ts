@@ -1,5 +1,7 @@
 export function normalizeSearch(value: string) {
   return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
+    .replace(/(?<![\p{L}\p{N}])(\p{L})\.\s*(?=\p{L}(?![\p{L}\p{N}]))/gu, "$1")
+    .replace(/(?<=\p{L})&(?=\p{L})/gu, "")
     .replace(/['‘’ʼ`]/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
