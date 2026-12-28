@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import InfluenceProfile from "../src/app/(index)/people/[slug]/page";
 import { SourceList, ViewTitle } from "../src/components/influence/ArchiveUI";
+import { Milestones } from "../src/components/influence/ProfileContent";
 import { archive } from "../src/lib/influence/archive";
 
 async function profileHtml(slug: string) {
@@ -35,6 +37,21 @@ test("related field notes appear only on profiles a field note covers", async ()
   const html = await profileHtml(uncovered.slug);
   assert.doesNotMatch(html, /Related field notes/);
   assert.doesNotMatch(html, /href="\/themes\//);
+});
+
+test("profiles show each milestone under its recorded date", () => {
+  const fixture = "__tests__/fixtures/milestone-dates.json";
+  const recorded: Record<string, string[] | undefined> = JSON.parse(readFileSync(fixture, "utf8"));
+  const shown: Record<string, string[] | undefined> = Object.fromEntries(archive.people.map((person) => [
+    person.slug,
+    [...renderToStaticMarkup(<Milestones person={person} />).matchAll(/class="event-year"[^>]*>([^<]*)</g)].map(([, date]) => date),
+  ]));
+  const listed = (dates?: string[]) => dates?.join(", ") ?? "no profile";
+  const differences = [...new Set([...Object.keys(recorded), ...Object.keys(shown)])]
+    .filter((slug) => listed(recorded[slug]) !== listed(shown[slug]))
+    .map((slug) => `${slug}: recorded ${listed(recorded[slug])}; shown ${listed(shown[slug])}`);
+  assert.ok(differences.length === 0,
+    `Milestone dates differ from ${fixture}. Correct the archive, or update the record when the change is intended:\n${differences.join("\n")}`);
 });
 
 test("view titles show an intro paragraph only when one is given", () => {
