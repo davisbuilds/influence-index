@@ -3,9 +3,10 @@
 ## Influence Index
 
 The homepage is a portrait directory of people who shaped industries,
-institutions, and culture. Search matches words across names, roles, biography,
-ideas, tags, quotes, and milestones, ignoring case, accents, apostrophe style,
-punctuation, and extra spaces. An empty result names the search and field that
+institutions, and culture. Search matches the start of words across names, roles,
+biography, ideas, tags, quotes, and milestones, ignoring case, accents, apostrophe
+style, punctuation, and extra spaces. Initials and `&` pairs count as one word, so
+`JP Morgan` finds "J. P. Morgan". An empty result names the search and field that
 produced it. Field filters
 combine with search; sorting uses first milestone, surname, or newest milestone.
 The `/` key focuses search outside editable controls. Directory filters are local
