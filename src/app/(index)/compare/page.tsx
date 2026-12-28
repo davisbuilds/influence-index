@@ -53,7 +53,7 @@ export default async function ComparePage({ searchParams }: {
   const query = await searchParams;
   const requestedLeft = requestedProfile(query.left, "Profile A");
   const requestedRight = requestedProfile(query.right, "Profile B");
-  const left = requestedLeft.person ?? peopleBySlug.get("sol-price");
+  const left = requestedLeft.person ?? peopleBySlug.get(requestedRight.person?.slug === "sol-price" ? "sam-walton" : "sol-price");
   const right = requestedRight.person ?? peopleBySlug.get(left?.slug === "sam-walton" ? "sol-price" : "sam-walton");
   if (!left || !right) throw new Error("Missing default comparison profiles");
   if (!requestedLeft.problem && !requestedRight.problem && !(requestedLeft.canonical && requestedRight.canonical)) {
@@ -67,7 +67,7 @@ export default async function ComparePage({ searchParams }: {
       {problems.map(([requested, person]) => requested.problem && (
         <p className="compare-notice" key={requested.problem}>{requested.problem}, so {person.name} is shown instead.</p>
       ))}
-      <CompareControls key={`${left.slug}/${right.slug}`} options={options} left={left.slug} right={right.slug}>
+      <CompareControls options={options} left={left.slug} right={right.slug}>
         <div className="compare-grid">
           <ComparisonCard person={left} />
           <ComparisonCard person={right} />

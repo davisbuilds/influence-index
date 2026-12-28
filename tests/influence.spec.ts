@@ -66,12 +66,40 @@ test("comparison selectors preserve both profiles in the URL and after reload", 
   await expect(page.getByRole("heading", { name: "Steve Jobs", level: 2 })).toBeVisible();
 });
 
+test("changing a comparison keeps keyboard focus on the selector", async ({ page }) => {
+  await page.goto("/compare?left=paul-graham&right=steve-jobs");
+  const left = page.getByRole("combobox", { name: "Profile A", exact: true });
+  const right = page.getByRole("combobox", { name: "Profile B", exact: true });
+  await right.focus();
+  await right.selectOption("sam-walton");
+  await expect(page.getByRole("heading", { name: "Sam Walton", level: 2 })).toBeVisible();
+  await expect(right).toBeFocused();
+  await left.focus();
+  await left.selectOption("sol-price");
+  await expect(page.getByRole("heading", { name: "Sol Price", level: 2 })).toBeVisible();
+  await expect(left).toBeFocused();
+  await expect(right).toHaveValue("sam-walton");
+});
+
+test("browser history restores the comparison selectors", async ({ page }) => {
+  await page.goto("/compare?left=paul-graham&right=steve-jobs");
+  await page.getByRole("combobox", { name: "Profile B", exact: true }).selectOption("sam-walton");
+  await expect(page).toHaveURL(/right=sam-walton/);
+  await page.getByRole("link", { name: /^Sam Walton/ }).click();
+  await expect(page.getByRole("heading", { name: "Sam Walton", level: 1 })).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("combobox", { name: "Profile A", exact: true })).toHaveValue("paul-graham");
+  await expect(page.getByRole("combobox", { name: "Profile B", exact: true })).toHaveValue("sam-walton");
+});
+
 test("invalid and repeated comparison parameters use safe default profiles", async ({ page }) => {
   for (const [query, left, right] of [
     ["left=missing&right=missing", "sol-price", "sam-walton"],
     ["left=steve-jobs&left=paul-graham&right=missing", "sol-price", "sam-walton"],
     ["left=missing&right=steve-jobs&right=paul-graham", "sol-price", "sam-walton"],
     ["left=sam-walton&right=missing", "sam-walton", "sol-price"],
+    ["right=sol-price", "sam-walton", "sol-price"],
+    ["left=missing&right=sol-price", "sam-walton", "sol-price"],
   ]) {
     await page.goto(`/compare?${query}`);
     await expect(page.getByRole("combobox", { name: "Profile A", exact: true })).toHaveValue(left);
