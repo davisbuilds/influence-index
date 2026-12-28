@@ -29,8 +29,15 @@ hygiene and workflow security have their own workflows.
 last observed branch-protection settings.
 
 Unit tests check archive identity, assets, fields, finite milestone years, source
-URL structure, field-note references, and key rendered links/not-found behavior.
-They do not fact-check the writing or exercise browser interactions.
+URL structure, and field-note references. They render pages and components to
+static markup to check key links and not-found behavior, the pixel title, the
+directory's default order, portrait loading, related field notes, the masthead's
+current section, and the comparison's pending state. They compare the milestone
+dates profiles display with `__tests__/fixtures/milestone-dates.json`, which
+catches an unintended date edit and is not a fact check. `scripts/*.test.mjs`
+run in the same command and cover the Chrome version guard and the dead-code
+check itself. Unit tests do not fact-check the writing or exercise browser
+interactions.
 
 ### Application Browser Verification
 
@@ -92,7 +99,9 @@ suite samples these flows; it is not a full accessibility or editorial audit.
 1. Edit `src/lib/influence/archive.ts`, following `types.ts`. Use unique profile
    IDs/slugs, a valid field ID, and at least one finite, dated milestone. Use
    negative years for BCE and `approx` for approximate dates. Keep milestones
-   chronologically ordered; profile pages preserve their input order.
+   chronologically ordered; profile pages preserve their input order. Record
+   each profile's displayed dates in `__tests__/fixtures/milestone-dates.json`;
+   unit tests fail while the archive and that record disagree.
 2. Add a square portrait at `public/content/influence/<slug>.webp`. Record how
    illustrations were produced and confirm publication rights for any reference
    material. Preserve the generated-illustration disclosure in About and any
@@ -164,6 +173,7 @@ public URL or server-rendered comparison route works.
 | Browser cannot launch | Installed Chrome, version guard, and optional executable override below. |
 | Comment ratchet fails | Delete the new comment, or start it with `WHY:` when it records a non-obvious decision. After deleting comments, run `python3 scripts/check_comments.py --update`. |
 | Dead-code check fails | Remove unused code, add a real consumer, or document a necessary exception in `scripts/dead-code-check.mjs`. |
+| Milestone date test fails | Correct the archive date, or update `__tests__/fixtures/milestone-dates.json` when the change is intended and sourced. |
 | Old persona/template URL 404s | Expected: those routes and their content have been retired. |
 
 ## Browser Runtime
@@ -171,6 +181,8 @@ public URL or server-rendered comparison route works.
 Chromium projects use installed Google Chrome with a separate temporary Playwright
 profile. Install Chrome before browser checks. `pnpm test:browser-runtime` tests
 the version guard and an isolated DOM interaction; it does not load the app.
+The version guard's own tests also run in `pnpm test:unit`, which needs no
+browser.
 
 `scripts/browser-runtime.cjs` owns the minimum Chrome version for CVE-2026-76024.
 The bundled Chromium in the locked Playwright version is below that floor, so
