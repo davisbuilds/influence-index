@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useTransition, type ReactNode } from "react";
+import { useOptimistic, useTransition, type ReactNode } from "react";
 import { compareHref } from "@/lib/influence/format";
 
 export function CompareControls({ options, left, right, children }: {
@@ -9,18 +9,23 @@ export function CompareControls({ options, left, right, children }: {
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [selection, setSelection] = useOptimistic({ left, right });
+
+  function choose(change: Partial<typeof selection>) {
+    const next = { ...selection, ...change };
+    startTransition(() => {
+      setSelection(next);
+      router.replace(compareHref(next.left, next.right), { scroll: false });
+    });
+  }
 
   return (
     <>
-      <form className="compare-choices" action="/compare" aria-busy={isPending}
-        onChange={(event) => {
-          const values = new FormData(event.currentTarget);
-          startTransition(() => router.replace(compareHref(String(values.get("left")), String(values.get("right"))), { scroll: false }));
-        }}>
-        {([{ name: "left", value: left, label: "Profile A" }, { name: "right", value: right, label: "Profile B" }]).map(({ name, value, label }) => (
+      <form className="compare-choices" action="/compare" aria-busy={isPending}>
+        {([{ name: "left", label: "Profile A" }, { name: "right", label: "Profile B" }] as const).map(({ name, label }) => (
           <label key={name} className="compare-pick">
             <span className="micro">{label}</span>
-            <select name={name} defaultValue={value}>
+            <select name={name} value={selection[name]} onChange={(event) => choose({ [name]: event.target.value })}>
               {options.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
             </select>
           </label>

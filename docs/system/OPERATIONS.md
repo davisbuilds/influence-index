@@ -84,6 +84,7 @@ after `pnpm build`.
 | Empty results say what produced them | Search with no matches plus a field filter | `tests/input.spec.ts` | The empty state names the query and field |
 | Comparison links accept case and spacing variants | Open `/compare?left=Paul-Graham&right=%20STEVE-JOBS%20` | `tests/input.spec.ts` | Redirects to the lowercase canonical URL with both profiles selected and no notice |
 | Unknown comparison profiles are named | Open `/compare` with an unknown or repeated slug | `tests/input.spec.ts` | Defaults are shown with a notice naming the side, the value, and the profile shown instead |
+| Changing a comparison keeps keyboard focus | Focus a selector on `/compare` and choose another profile | `tests/influence.spec.ts` | Focus stays on the selector after the new profile renders; Back restores both selections |
 
 Playwright retains failure traces/screenshots in `test-results/` and an HTML
 report in `playwright-report/`. Use `pnpm exec playwright show-report` to inspect
