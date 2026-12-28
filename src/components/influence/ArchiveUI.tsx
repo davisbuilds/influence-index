@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
+import { uniqueSources } from "@/lib/influence/format";
 import type { InfluenceSource, Milestone, ProfileCard } from "@/lib/influence/types";
 
 export function accentStyle(color: string): CSSProperties {
@@ -66,8 +67,7 @@ export function SourceLink({ source }: { source: InfluenceSource }) {
 }
 
 export function SourceList({ sources }: { sources: InfluenceSource[] }) {
-  const unique = [...new Map(sources.map((source) => [source.url, source])).values()];
-  return <ul className="sources">{unique.map((source) => (
+  return <ul className="sources">{uniqueSources(sources).map((source) => (
     <li key={source.url}><SourceLink source={source} /></li>
   ))}</ul>;
 }

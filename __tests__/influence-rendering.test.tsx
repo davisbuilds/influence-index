@@ -68,4 +68,18 @@ test("source lists show each URL once", () => {
   ]} />);
   assert.equal((html.match(/href="https:\/\/example.com\/source"/g) ?? []).length, 1);
   assert.match(html, /href="https:\/\/example.com\/other"/);
+  assert.match(html, />One </);
+  assert.doesNotMatch(html, /Same source/);
+});
+
+test("profile source lists keep each source's own label when a quote or fact reuses its URL", async () => {
+  const replaced: string[] = [];
+  for (const person of archive.people) {
+    const html = await profileHtml(person.slug);
+    const list = html.slice(html.lastIndexOf('<ul class="sources">'));
+    for (const { label } of person.sources) {
+      if (!list.includes(renderToStaticMarkup(<>{label}</>))) replaced.push(`${person.slug}: ${label}`);
+    }
+  }
+  assert.deepEqual(replaced, []);
 });

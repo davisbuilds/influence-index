@@ -1,3 +1,10 @@
+import type { InfluenceSource } from "./types";
+
+export function uniqueSources(sources: InfluenceSource[]) {
+  const seen = new Set<string>();
+  return sources.filter(({ url }) => !seen.has(url) && seen.add(url));
+}
+
 export function normalizeSearch(value: string) {
   return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
     .replace(/['‘’ʼ`]/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
