@@ -2,11 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import InfluenceProfile from "../src/app/(index)/people/[slug]/page";
-import { SourceList } from "../src/components/influence/ArchiveUI";
+import { SourceList, ViewTitle } from "../src/components/influence/ArchiveUI";
+import { archive } from "../src/lib/influence/archive";
+
+async function profileHtml(slug: string) {
+  return renderToStaticMarkup(await InfluenceProfile({ params: Promise.resolve({ slug }) }));
+}
 
 test("profiles render their sources and comparison link without retired one-pagers", async () => {
-  const element = await InfluenceProfile({ params: Promise.resolve({ slug: "paul-graham" }) });
-  const html = renderToStaticMarkup(element);
+  const html = await profileHtml("paul-graham");
   assert.match(html, /Paul Graham/);
   assert.match(html, /Sources/);
   assert.match(html, /href="\/compare\?left=paul-graham"/);
@@ -18,6 +22,25 @@ test("unknown profiles use the not found boundary", async () => {
     InfluenceProfile({ params: Promise.resolve({ slug: "not-a-profile" }) }),
     (error: unknown) => error instanceof Error && error.message.includes("NEXT_HTTP_ERROR_FALLBACK;404"),
   );
+});
+
+test("related field notes appear only on profiles a field note covers", async () => {
+  const [note] = archive.themes;
+  const covered = await profileHtml(note.people[0]);
+  assert.match(covered, /Related field notes/);
+  assert.ok(covered.includes(`href="/themes/${note.slug}"`), note.slug);
+
+  const uncovered = archive.people.find(({ slug }) => !archive.themes.some((theme) => theme.people.includes(slug)));
+  assert.ok(uncovered, "expected a profile outside every field note");
+  const html = await profileHtml(uncovered.slug);
+  assert.doesNotMatch(html, /Related field notes/);
+  assert.doesNotMatch(html, /href="\/themes\//);
+});
+
+test("view titles show an intro paragraph only when one is given", () => {
+  assert.match(renderToStaticMarkup(<ViewTitle title="Timeline" intro="Trace milestones." />),
+    /<h1>Timeline<\/h1><p>Trace milestones\.<\/p>/);
+  assert.doesNotMatch(renderToStaticMarkup(<ViewTitle title="Field note" />), /<p\b/);
 });
 
 test("source lists show each URL once", () => {
