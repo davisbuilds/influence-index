@@ -4,7 +4,7 @@ import { accentStyle, PersonCard, Portrait, PortraitMorph, SourceList, Titlebar 
 import { FunFact, Ideas, Milestones, ProfileQuote } from "@/components/influence/ProfileContent";
 import { archive } from "@/lib/influence/archive";
 import { fieldFor, peopleBySlug } from "@/lib/influence/data";
-import { compareHref } from "@/lib/influence/format";
+import { compareHref, uniqueSources } from "@/lib/influence/format";
 
 type ProfilePageProps = { params: Promise<{ slug: string }> };
 
@@ -30,9 +30,7 @@ export default async function InfluenceProfile({ params }: ProfilePageProps) {
     ...notes.flatMap((theme) => theme.people),
     ...archive.people.filter((candidate) => candidate.category === person.category).map((candidate) => candidate.slug),
   ])].filter((candidate) => candidate !== slug).slice(0, 4);
-  const sources = [...new Map(
-    [...person.sources, ...person.ideaSources, person.quote, person.funFactSource].map((source) => [source.url, source]),
-  ).values()];
+  const sources = uniqueSources([...person.sources, ...person.ideaSources, person.quote, person.funFactSource]);
 
   return (
     <>

@@ -14,7 +14,8 @@ page state, not shareable URL state.
 
 Profiles present ideas, motivations, impact, sourced quotes and fun facts, career
 milestones, related profiles, and field notes. Their source list combines and
-deduplicates the profile's source URLs.
+deduplicates the profile's source URLs. A URL cited more than once keeps the
+profile's own label for it.
 
 Field notes connect profiles through a shared problem and a reflection prompt.
 The timeline orders all milestones by year, groups early dates by century and
